@@ -293,3 +293,54 @@ footer a {
 footer a:hover {
   text-decoration: underline;
 }
+
+/* --- מובייל --- */
+
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    text-align: right;
+  }
+
+  .card {
+    padding: 22px 20px;
+  }
+
+  .intro-text h1 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 430px) {
+  .page {
+    padding: 20px 14px 40px;
+  }
+
+  .topbar {
+    justify-content: center;
+  }
+
+  .menu a {
+    margin: 0 9px;
+  }
+
+  .photo {
+    width: 128px;
+    height: 128px;
+  }
+
+  .contact .label {
+    width: 60px;
+  }
+}
