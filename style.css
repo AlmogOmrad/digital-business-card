@@ -6,7 +6,7 @@
   padding: 0;
 }
 
-/* צבעים */
+/* צבעים - מצב בהיר */
 :root {
   --bg: #eef2f7;
   --card: #ffffff;
@@ -15,6 +15,17 @@
   --line: #d9e1ec;
   --accent: #15538f;
   --accent-soft: #e4ecf7;
+}
+
+/* צבעים - מצב כהה */
+#mode:checked ~ .page {
+  --bg: #0d1520;
+  --card: #151f2e;
+  --text: #e6ecf5;
+  --muted: #94a5bd;
+  --line: #253243;
+  --accent: #6ea8e8;
+  --accent-soft: #1b2b42;
 }
 
 html {
@@ -34,6 +45,7 @@ body {
   color: var(--text);
   border-top: 3px solid var(--accent);
   padding: 26px 20px 60px;
+  transition: background 0.2s, color 0.2s;
 }
 
 a {
@@ -53,7 +65,7 @@ h1, h2, h3 {
   line-height: 1.35;
 }
 
-/* --- תפריט --- */
+/* --- תפריט + כפתור מצב --- */
 
 .topbar {
   max-width: 840px;
@@ -77,6 +89,49 @@ h1, h2, h3 {
 .menu a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+/* לא display none, אחרת טאב לא מגיע לזה */
+.mode-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 15px;
+  user-select: none;
+}
+
+.switch:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* מחליף כיתוב על הכפתור */
+.switch-light {
+  display: none;
+}
+
+#mode:checked ~ .page .switch-dark {
+  display: none;
+}
+
+#mode:checked ~ .page .switch-light {
+  display: inline;
+}
+
+#mode:focus-visible ~ .page .switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* --- כרטיסים --- */
